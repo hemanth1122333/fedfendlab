@@ -1,0 +1,37 @@
+import { useState } from "react";
+
+const events = [
+  { id:1, title:"Tech Talk on AI", details:"AI trends session" },
+  { id:2, title:"Hackathon", details:"24-hour coding event" },
+  { id:3, title:"Cultural Fest", details:"Music & dance show" }
+];
+
+export default function App() {
+  const [event, setEvent] = useState(null);
+
+  return (
+    <div>
+      <h2>Upcoming Events</h2>
+
+      {events.map(e => (
+        <div key={e.id} style={card} onClick={() => setEvent(e)}>
+          {e.title}
+        </div>
+      ))}
+
+      {event && (
+        <div style={bg}>
+          <div style={modal}>
+            <h3>{event.title}</h3>
+            <p>{event.details}</p>
+            <button onClick={() => setEvent(null)}>Close</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const card = {border:"1px solid #aaa", padding:10, margin:10, width:200, cursor:"pointer"};
+const bg = {position:"fixed", inset:0, background:"rgba(0,0,0,.5)", display:"flex", justifyContent:"center", alignItems:"center"};
+const modal = {background:"#fff", padding:20};
